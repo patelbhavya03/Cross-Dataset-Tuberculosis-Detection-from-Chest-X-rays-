@@ -11,7 +11,6 @@ Checks all three pages at 375px and 1280px in both light and dark modes:
 
 from __future__ import annotations
 
-import io
 import os
 import subprocess
 import sys
