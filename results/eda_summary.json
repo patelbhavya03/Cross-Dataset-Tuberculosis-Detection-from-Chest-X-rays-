@@ -1,0 +1,21 @@
+{
+  "total_images": 138,
+  "sources": {
+    "montgomery": {
+      "count": 138,
+      "normal": 80,
+      "tb": 58,
+      "tb_ratio": 0.4203,
+      "unique_patients": 138,
+      "width_min": 4020,
+      "width_median": 4020,
+      "width_max": 4892,
+      "height_min": 4020,
+      "height_median": 4892,
+      "height_max": 4892,
+      "intensity_mean": 112.92,
+      "intensity_std": 82.7,
+      "dark_border_fraction": 0.5604
+    }
+  }
+}

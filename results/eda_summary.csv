@@ -1,0 +1,2 @@
+source,count,normal,tb,tb_ratio,unique_patients,width_min,width_median,width_max,height_min,height_median,height_max,intensity_mean,intensity_std,dark_border_fraction
+montgomery,138,80,58,0.4203,138,4020,4020,4892,4020,4892,4892,112.92,82.7,0.5604
