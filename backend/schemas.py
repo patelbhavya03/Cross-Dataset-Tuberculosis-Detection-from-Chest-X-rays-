@@ -48,4 +48,13 @@ class ResultsResponse(BaseModel):
     shortcut_diagnosis: dict[str, Any] | None = None
     before_after: dict[str, Any] | None = None
     eda_summary: dict[str, Any] | None = None
+    dashboard_metrics: dict[str, Any] | None = None
+    disclaimer: str
+
+
+class ScanLogsResponse(BaseModel):
+    """Response schema for ``GET /api/logs``."""
+
+    total: int
+    logs: list[dict[str, Any]]
     disclaimer: str

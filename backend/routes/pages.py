@@ -20,6 +20,16 @@ async def page_screen(request: Request) -> HTMLResponse:
     )
 
 
+@router.get("/dashboard", response_class=HTMLResponse)
+async def page_dashboard(request: Request) -> HTMLResponse:
+    """Render the Training Metrics & Scan Logs Dashboard page."""
+    return request.app.state.templates.TemplateResponse(
+        request=request,
+        name="dashboard.html",
+        context={"active_page": "dashboard", "disclaimer": DISCLAIMER},
+    )
+
+
 @router.get("/results", response_class=HTMLResponse)
 async def page_results(request: Request) -> HTMLResponse:
     """Render the cross-dataset Results page."""

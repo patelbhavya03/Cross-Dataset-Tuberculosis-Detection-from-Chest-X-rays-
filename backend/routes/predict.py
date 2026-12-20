@@ -6,6 +6,7 @@ import logging
 
 from fastapi import APIRouter, File, HTTPException, Request, UploadFile
 
+from backend.scan_log import append_scan_log
 from backend.schemas import PredictResponse
 from tbxray.inference.predictor import ImageValidationError, TBXrayPredictor
 
@@ -23,4 +24,15 @@ async def predict_image(request: Request, file: UploadFile = File(...)) -> Predi
     except ImageValidationError as exc:
         logger.info("Rejected upload (%d): %s", exc.status_code, exc)
         raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
+    append_scan_log(
+        {
+            "filename": file.filename or "upload",
+            "tb_probability": result["tb_probability"],
+            "label": result["label"],
+            "is_ood": result["is_ood"],
+            "ood_score": result["ood_score"],
+            "model_version": result["model_version"],
+            "latency_ms": result["latency_ms"],
+        }
+    )
     return PredictResponse(**result)

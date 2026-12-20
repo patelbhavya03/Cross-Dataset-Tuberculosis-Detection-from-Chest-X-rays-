@@ -27,7 +27,7 @@
   <header class="top-nav">
     <nav class="nav-inner" aria-label="Primary">
       <a href="/" class="brand">
-        <i data-lucide="activity"></i>
+        <span class="brand-mark"><i data-lucide="activity"></i></span>
         <span class="brand-text">TB-Xray</span>
       </a>
       <div class="nav-links">
@@ -35,8 +35,12 @@
           <i data-lucide="scan-search"></i>
           <span class="nav-label">Screen</span>
         </a>
+        <a href="/dashboard" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" aria-label="Dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="nav-label">Dashboard</span>
+        </a>
         <a href="/results" class="nav-link {% if active_page == 'results' %}active{% endif %}" aria-label="Results">
-          <i data-lucide="activity"></i>
+          <i data-lucide="bar-chart-3"></i>
           <span class="nav-label">Results</span>
         </a>
         <a href="/learn" class="nav-link {% if active_page == 'learn' %}active{% endif %}" aria-label="Learn">

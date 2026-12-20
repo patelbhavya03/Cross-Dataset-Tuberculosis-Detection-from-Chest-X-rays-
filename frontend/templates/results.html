@@ -8,17 +8,17 @@
 {% block content %}
 <div id="results-root" class="stack">
   <header class="page-header">
-    <h1>Cross-Dataset Generalization Results</h1>
-    <p>Real evaluation of <code>resnet18</code> across Montgomery County (USA, n=138) and Shenzhen (China, n=662) using patient-level stratified splits.</p>
+    <h1>Cross-Dataset Research Findings</h1>
+    <p>Measuring the hospital-to-hospital generalization gap, diagnosing shortcut learning, and testing lung-crop + CLAHE + strong augmentation mitigations on Montgomery (n=138) and Shenzhen (n=662).</p>
   </header>
 
   <div id="results-error" class="alert alert-danger hidden" role="alert"></div>
 
   <section class="kpi-grid" aria-label="Headline metrics">
     <div class="kpi">
-      <div class="kpi-label">In-Domain AUROC (Shenzhen)</div>
-      <div class="kpi-value">0.907</div>
-      <div class="kpi-sub">95% CI [0.828, 0.966]</div>
+      <div class="kpi-label">In-Domain AUROC</div>
+      <div class="kpi-value kpi-accent">0.907</div>
+      <div class="kpi-sub">Shenzhen → Shenzhen</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Cross-Hospital Drop</div>
@@ -26,19 +26,22 @@
       <div class="kpi-sub">Shenzhen → Montgomery</div>
     </div>
     <div class="kpi">
-      <div class="kpi-label">Source Classifier (Border Only)</div>
+      <div class="kpi-label">Border-Only Source Clf</div>
       <div class="kpi-value">100%</div>
-      <div class="kpi-sub">Hospital cues in outer 15%</div>
+      <div class="kpi-sub">Outer 15% predicts hospital</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Outside-Lung Grad-CAM</div>
       <div class="kpi-value">76.5%</div>
-      <div class="kpi-sub">Mean on Montgomery masks</div>
+      <div class="kpi-sub">Mean energy outside masks</div>
     </div>
   </section>
 
   <section class="card">
-    <h2 class="section-title"><i data-lucide="activity"></i> Baseline Cross-Dataset Matrix</h2>
+    <div class="section-header">
+      <h2 class="section-title"><i data-lucide="activity"></i> Baseline Cross-Dataset Matrix</h2>
+      <span class="badge">resnet18 · patient-level splits · seed=42</span>
+    </div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -60,18 +63,24 @@
 
   <div class="grid-2">
     <section class="card">
-      <h2 class="section-title"><i data-lucide="scan-search"></i> AUROC: Before vs. After Mitigation</h2>
+      <div class="section-header">
+        <h2 class="section-title"><i data-lucide="bar-chart-3"></i> AUROC: Before vs. After Mitigation</h2>
+      </div>
       <div class="chart-box"><canvas id="chart-auroc"></canvas></div>
     </section>
     <section class="card">
-      <h2 class="section-title"><i data-lucide="triangle-alert"></i> Threshold Shift (Val vs. Oracle)</h2>
+      <div class="section-header">
+        <h2 class="section-title"><i data-lucide="triangle-alert"></i> Threshold Shift (Val vs. Oracle)</h2>
+      </div>
       <div class="chart-box"><canvas id="chart-threshold"></canvas></div>
     </section>
   </div>
 
   <section class="card">
-    <h2 class="section-title"><i data-lucide="shield-check"></i> Before vs. After Mitigation Table</h2>
-    <p class="muted" style="margin-top:0; font-size:0.88rem;">Mitigations: U-Net lung cropping + CLAHE + strong augmentation (identical splits &amp; seed=42).</p>
+    <div class="section-header">
+      <h2 class="section-title"><i data-lucide="shield-check"></i> Before vs. After Mitigation Comparison</h2>
+      <span class="badge badge-ok">4/4 cells improved calibration (ECE)</span>
+    </div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -91,25 +100,37 @@
 
   <div class="grid-2">
     <section class="card">
-      <h2 class="section-title"><i data-lucide="shield-check"></i> Calibration Error (ECE)</h2>
+      <div class="section-header">
+        <h2 class="section-title"><i data-lucide="shield-check"></i> Calibration Error (ECE)</h2>
+      </div>
       <div class="chart-box"><canvas id="chart-spec"></canvas></div>
     </section>
     <section class="card">
-      <h2 class="section-title"><i data-lucide="triangle-alert"></i> Shortcut-Learning Probes</h2>
-      <img src="/docs-assets/phase6_shortcut_probes.png" alt="Bar chart comparing full, border-masked, and border-only AUROC" class="figure-img">
+      <div class="section-header">
+        <h2 class="section-title"><i data-lucide="triangle-alert"></i> Shortcut-Learning Probes</h2>
+      </div>
+      <img src="/docs-assets/phase6_shortcut_probes.png" alt="Bar chart comparing full, border-masked, and border-only AUROC" class="figure-card-img">
+      <p class="figure-caption">With the center 70% blacked out, Shenzhen retains <strong>0.894 AUROC</strong> from borders alone.</p>
     </section>
   </div>
 
-  <div class="grid-2">
-    <section class="card">
-      <h2 class="section-title"><i data-lucide="scan-search"></i> Grad-CAM on Montgomery</h2>
-      <img src="/docs-assets/phase6_gradcam_montgomery.png" alt="Grad-CAM overlays on Montgomery chest X-rays showing attention outside lungs" class="figure-img">
-    </section>
-    <section class="card">
-      <h2 class="section-title"><i data-lucide="wind"></i> U-Net Lung Cropping</h2>
-      <img src="/docs-assets/phase7_segmentation_overlay.png" alt="U-Net predicted lung masks and cropped X-rays on Montgomery and Shenzhen" class="figure-img">
-    </section>
-  </div>
+  <section class="card">
+    <div class="section-header">
+      <h2 class="section-title"><i data-lucide="scan-search"></i> Grad-CAM Evidence: Where the Baseline Looks</h2>
+      <span class="badge badge-warn">Mean 76.5% outside lungs</span>
+    </div>
+    <img src="/docs-assets/phase6_gradcam_montgomery.png" alt="Grad-CAM overlays on Montgomery chest X-rays showing attention outside lungs" class="figure-wide">
+    <p class="figure-caption">In <code>montgomery_0028</code>, 99% of activation energy sits on the pure-black bottom border instead of lung tissue.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-header">
+      <h2 class="section-title"><i data-lucide="wind"></i> Mitigation: U-Net Lung Segmentation &amp; Cropping</h2>
+      <span class="badge badge-ok">800/800 cropped · 0 fallbacks</span>
+    </div>
+    <img src="/docs-assets/phase7_segmentation_overlay.png" alt="U-Net predicted lung masks and cropped X-rays on Montgomery and Shenzhen" class="figure-wide">
+    <p class="figure-caption">Trained strictly on Montgomery training masks, the U-Net transfers cleanly to unseen Shenzhen chest X-rays.</p>
+  </section>
 </div>
 {% endblock %}
 

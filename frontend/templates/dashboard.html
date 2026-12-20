@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Dashboard & Scan Logs — TB-Xray{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+{% endblock %}
+
+{% block content %}
+<div id="dashboard-root" class="stack">
+  <header class="page-header">
+    <h1>Model Dashboard &amp; Scan Logs</h1>
+    <p>Held-out evaluation metrics (Accuracy, Precision, Recall, F1 Score) for the active model alongside recent scan activity.</p>
+  </header>
+
+  <section class="kpi-grid-5" aria-label="Active model classification metrics">
+    <div class="kpi">
+      <div class="kpi-label">Accuracy</div>
+      <div id="kpi-acc" class="kpi-value kpi-accent">—</div>
+      <div class="kpi-sub">Shenzhen test (n=100)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Precision</div>
+      <div id="kpi-prec" class="kpi-value">—</div>
+      <div class="kpi-sub">Positive predictive value</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Recall (Sensitivity)</div>
+      <div id="kpi-rec" class="kpi-value">—</div>
+      <div class="kpi-sub">True positive rate</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">F1 Score</div>
+      <div id="kpi-f1" class="kpi-value kpi-accent">—</div>
+      <div class="kpi-sub">Harmonic mean (P &amp; R)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total Scans Logged</div>
+      <div id="kpi-scans" class="kpi-value">0</div>
+      <div class="kpi-sub">Metadata only (no images)</div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title"><i data-lucide="bar-chart-3"></i> Accuracy, Precision &amp; F1 (Baseline vs. Mitigated)</h2>
+      </div>
+      <div class="chart-box"><canvas id="chart-dash-metrics"></canvas></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title"><i data-lucide="activity"></i> Cross-Hospital Metric Drop (Shenzhen → Montgomery)</h2>
+      </div>
+      <div class="chart-box"><canvas id="chart-dash-cross"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="section-header">
+      <h2 class="section-title"><i data-lucide="shield-check"></i> All Evaluation Runs — Classification Metrics</h2>
+      <span class="badge">Validation-chosen threshold only</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Variant</th>
+            <th>Train → Test</th>
+            <th>n</th>
+            <th>Accuracy</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1 Score</th>
+            <th>AUROC</th>
+          </tr>
+        </thead>
+        <tbody id="dash-metrics-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-header">
+      <h2 class="section-title"><i data-lucide="clock"></i> Recent Scan Logs</h2>
+      <div style="display:flex; gap:0.5rem;">
+        <button id="refresh-logs-btn" type="button" class="btn btn-ghost btn-sm">
+          <i data-lucide="refresh-cw"></i> Refresh
+        </button>
+        <button id="clear-logs-btn" type="button" class="btn btn-ghost btn-sm">
+          <i data-lucide="trash-2"></i> Clear Logs
+        </button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp (UTC)</th>
+            <th>File</th>
+            <th>Result</th>
+            <th>TB Prob</th>
+            <th>OOD</th>
+            <th>Latency</th>
+            <th>Model</th>
+          </tr>
+        </thead>
+        <tbody id="scan-logs-tbody">
+          <tr><td colspan="7" class="muted">Loading scan logs...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js" defer></script>
+{% endblock %}
