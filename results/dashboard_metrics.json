@@ -1,20 +1,19 @@
 {
-  "active_model": "resnet18:resnet18_shenzhen_mitigated",
+  "active_model": "resnet18:resnet18_combined_cropped",
   "headline": {
-    "variant": "mitigated",
+    "variant": "combined_cropped",
     "model": "resnet18",
-    "train_source": "shenzhen",
-    "test_source": "shenzhen",
-    "experiment_type": "within_dataset",
-    "n_test": 100,
-    "threshold": 0.6848,
-    "val_auroc": 0.8878,
-    "accuracy": 0.79,
-    "precision": 0.875,
-    "recall": 0.6863,
-    "f1": 0.7692,
-    "auroc": 0.8663,
-    "ece": 0.1416
+    "train_source": "combined",
+    "test_source": "combined",
+    "experiment_type": "combined_heldout",
+    "n_test": 121,
+    "threshold": 0.6532,
+    "accuracy": 0.8678,
+    "precision": 0.9583,
+    "recall": 0.7667,
+    "f1": 0.8519,
+    "auroc": 0.8934,
+    "ece": 0.1159
   },
   "rows": [
     {
@@ -144,6 +143,51 @@
       "f1": 0.7692,
       "auroc": 0.8663,
       "ece": 0.1416
+    },
+    {
+      "variant": "combined_cropped",
+      "model": "resnet18",
+      "train_source": "combined",
+      "test_source": "combined",
+      "experiment_type": "combined_heldout",
+      "n_test": 121,
+      "threshold": 0.6532,
+      "accuracy": 0.8678,
+      "precision": 0.9583,
+      "recall": 0.7667,
+      "f1": 0.8519,
+      "auroc": 0.8934,
+      "ece": 0.1159
+    },
+    {
+      "variant": "combined_cropped",
+      "model": "resnet18",
+      "train_source": "combined",
+      "test_source": "shenzhen",
+      "experiment_type": "combined_heldout",
+      "n_test": 100,
+      "threshold": 0.6532,
+      "accuracy": 0.88,
+      "precision": 0.9535,
+      "recall": 0.8039,
+      "f1": 0.8723,
+      "auroc": 0.912,
+      "ece": 0.1126
+    },
+    {
+      "variant": "combined_cropped",
+      "model": "resnet18",
+      "train_source": "combined",
+      "test_source": "montgomery",
+      "experiment_type": "combined_heldout",
+      "n_test": 21,
+      "threshold": 0.6532,
+      "accuracy": 0.8095,
+      "precision": 1.0,
+      "recall": 0.5556,
+      "f1": 0.7143,
+      "auroc": 0.7593,
+      "ece": 0.1526
     }
   ]
 }

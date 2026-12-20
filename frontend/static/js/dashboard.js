@@ -43,7 +43,8 @@
     const slate = "#64748b";
 
     const szBase = dm.rows.find((r) => r.variant === "baseline" && r.train_source === "shenzhen" && r.test_source === "shenzhen");
-    const szMit = dm.rows.find((r) => r.variant === "mitigated" && r.train_source === "shenzhen" && r.test_source === "shenzhen");
+    const szMit = dm.rows.find((r) => r.variant === "combined_cropped" && r.test_source === "combined")
+      || dm.rows.find((r) => r.variant === "mitigated" && r.train_source === "shenzhen" && r.test_source === "shenzhen");
     const c1 = document.getElementById("chart-dash-metrics");
     if (c1 && szBase && szMit) {
       chartInstances.push(
@@ -52,8 +53,8 @@
           data: {
             labels: ["Accuracy", "Precision", "Recall", "F1 Score"],
             datasets: [
-              { label: "Baseline", data: [szBase.accuracy, szBase.precision, szBase.recall, szBase.f1], backgroundColor: slate, borderRadius: 10 },
-              { label: "Mitigated (Active)", data: [szMit.accuracy, szMit.precision, szMit.recall, szMit.f1], backgroundColor: accent, borderRadius: 10 },
+              { label: "Baseline (Single-Hospital)", data: [szBase.accuracy, szBase.precision, szBase.recall, szBase.f1], backgroundColor: slate, borderRadius: 10 },
+              { label: "Combined Lung-Cropped (Active)", data: [szMit.accuracy, szMit.precision, szMit.recall, szMit.f1], backgroundColor: accent, borderRadius: 10 },
             ],
           },
           options: {

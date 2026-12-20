@@ -30,6 +30,7 @@ MIN_IMAGE_DIM = 32
 MAX_IMAGE_DIM = 10000
 
 DEFAULT_CHECKPOINT_CANDIDATES = (
+    "artifacts/cross_dataset/resnet18_combined_cropped.pt",
     "artifacts/cross_dataset/resnet18_shenzhen_mitigated.pt",
     "artifacts/cross_dataset/resnet18_shenzhen.pt",
     "artifacts/best_model.pt",
