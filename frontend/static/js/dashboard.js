@@ -81,7 +81,7 @@
       const payload = await resp.json();
       if (countEl) countEl.textContent = String(payload.total || 0);
       if (!payload.logs || payload.logs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="muted">No scans logged yet. Upload an X-ray on the Screen page to see live logs here.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="muted">No scans logged yet. Upload an X-ray on the Screen page to see live logs here.</td></tr>';
         return;
       }
       tbody.innerHTML = payload.logs
@@ -101,12 +101,11 @@
               <td><strong>${(row.tb_probability * 100).toFixed(1)}%</strong></td>
               <td>${oodBadge}</td>
               <td>${row.latency_ms.toFixed(1)} ms</td>
-              <td class="muted">${row.model_version}</td>
             </tr>`;
         })
         .join("");
     } catch (err) {
-      tbody.innerHTML = `<tr><td colspan="7" class="muted">Could not load logs: ${err.message}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="muted">Could not load logs: ${err.message}</td></tr>`;
     }
   }
 
