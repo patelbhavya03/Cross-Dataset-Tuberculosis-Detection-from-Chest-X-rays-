@@ -1,0 +1,77 @@
+{
+  "source_classifier": {
+    "full": {
+      "accuracy": 1.0,
+      "auroc": 1.0
+    },
+    "border_only": {
+      "accuracy": 1.0,
+      "auroc": 1.0
+    }
+  },
+  "tb_spatial_probes": [
+    {
+      "model": "resnet18",
+      "train_source": "montgomery",
+      "test_source": "montgomery",
+      "label": "montgomery\u2192montgomery",
+      "probe_mode": "full",
+      "n_samples": 21,
+      "auroc": 0.8056
+    },
+    {
+      "model": "resnet18",
+      "train_source": "montgomery",
+      "test_source": "montgomery",
+      "label": "montgomery\u2192montgomery",
+      "probe_mode": "border_masked",
+      "n_samples": 21,
+      "auroc": 0.6944
+    },
+    {
+      "model": "resnet18",
+      "train_source": "montgomery",
+      "test_source": "montgomery",
+      "label": "montgomery\u2192montgomery",
+      "probe_mode": "border_only",
+      "n_samples": 21,
+      "auroc": 0.7407
+    },
+    {
+      "model": "resnet18",
+      "train_source": "shenzhen",
+      "test_source": "shenzhen",
+      "label": "shenzhen\u2192shenzhen",
+      "probe_mode": "full",
+      "n_samples": 100,
+      "auroc": 0.9068
+    },
+    {
+      "model": "resnet18",
+      "train_source": "shenzhen",
+      "test_source": "shenzhen",
+      "label": "shenzhen\u2192shenzhen",
+      "probe_mode": "border_masked",
+      "n_samples": 100,
+      "auroc": 0.8731
+    },
+    {
+      "model": "resnet18",
+      "train_source": "shenzhen",
+      "test_source": "shenzhen",
+      "label": "shenzhen\u2192shenzhen",
+      "probe_mode": "border_only",
+      "n_samples": 100,
+      "auroc": 0.894
+    }
+  ],
+  "montgomery_outside_lung_energy_sample": {
+    "montgomery": [
+      0.7542,
+      0.9885,
+      0.5379,
+      0.7798
+    ]
+  },
+  "montgomery_outside_lung_mean": 0.7651
+}

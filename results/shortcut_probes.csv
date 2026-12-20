@@ -1,0 +1,7 @@
+model,train_source,test_source,label,probe_mode,n_samples,auroc
+resnet18,montgomery,montgomery,montgomery→montgomery,full,21,0.8056
+resnet18,montgomery,montgomery,montgomery→montgomery,border_masked,21,0.6944
+resnet18,montgomery,montgomery,montgomery→montgomery,border_only,21,0.7407
+resnet18,shenzhen,shenzhen,shenzhen→shenzhen,full,100,0.9068
+resnet18,shenzhen,shenzhen,shenzhen→shenzhen,border_masked,100,0.8731
+resnet18,shenzhen,shenzhen,shenzhen→shenzhen,border_only,100,0.894
