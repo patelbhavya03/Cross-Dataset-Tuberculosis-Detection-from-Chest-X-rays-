@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "synthetic": false,
+  "seed": 42,
+  "models": [
+    "resnet18"
+  ],
+  "sources": [
+    "montgomery",
+    "shenzhen"
+  ],
+  "image_size": 224,
+  "use_clahe": false,
+  "strong_aug": false,
+  "matrix_rows": [
+    {
+      "experiment_type": "within_dataset",
+      "model": "resnet18",
+      "train_source": "montgomery",
+      "test_source": "montgomery",
+      "n_test": 21,
+      "auroc": 0.8055555555555556,
+      "auroc_ci_lower": 0.589034090909091,
+      "auroc_ci_upper": 1.0,
+      "auprc": 0.8067340067340067,
+      "accuracy": 0.7142857142857143,
+      "sensitivity": 0.6666666666666666,
+      "specificity": 0.75,
+      "threshold": 0.4310128390789032,
+      "sens_at_70_spec": 0.8888888888888888,
+      "spec_at_90_sens": 0.08333333333333337,
+      "ece": 0.04669200664474851
+    },
+    {
+      "experiment_type": "cross_dataset",
+      "model": "resnet18",
+      "train_source": "montgomery",
+      "test_source": "shenzhen",
+      "n_test": 100,
+      "auroc": 0.5998399359743897,
+      "auroc_ci_lower": 0.48862601981351983,
+      "auroc_ci_upper": 0.7145245454545452,
+      "auprc": 0.6055752257112729,
+      "accuracy": 0.57,
+      "sensitivity": 0.8627450980392157,
+      "specificity": 0.2653061224489796,
+      "threshold": 0.4310128390789032,
+      "sens_at_70_spec": 0.43137254901960786,
+      "spec_at_90_sens": 0.20408163265306123,
+      "ece": 0.06039882123470308
+    },
+    {
+      "experiment_type": "cross_dataset",
+      "model": "resnet18",
+      "train_source": "shenzhen",
+      "test_source": "montgomery",
+      "n_test": 21,
+      "auroc": 0.6851851851851851,
+      "auroc_ci_lower": 0.4131818181818183,
+      "auroc_ci_upper": 0.9109659090909091,
+      "auprc": 0.6014957264957265,
+      "accuracy": 0.5714285714285714,
+      "sensitivity": 0.7777777777777778,
+      "specificity": 0.4166666666666667,
+      "threshold": 0.514741063117981,
+      "sens_at_70_spec": 0.6666666666666666,
+      "spec_at_90_sens": 0.25,
+      "ece": 0.23854556431372959
+    },
+    {
+      "experiment_type": "within_dataset",
+      "model": "resnet18",
+      "train_source": "shenzhen",
+      "test_source": "shenzhen",
+      "n_test": 100,
+      "auroc": 0.9067627050820328,
+      "auroc_ci_lower": 0.8284120312115211,
+      "auroc_ci_upper": 0.9658473402800808,
+      "auprc": 0.9377913590932998,
+      "accuracy": 0.89,
+      "sensitivity": 0.8235294117647058,
+      "specificity": 0.9591836734693877,
+      "threshold": 0.514741063117981,
+      "sens_at_70_spec": 0.8823529411764706,
+      "spec_at_90_sens": 0.653061224489796,
+      "ece": 0.1455063221603632
+    }
+  ],
+  "lodo_rows": [],
+  "threshold_shift_rows": [
+    {
+      "model": "resnet18",
+      "train_source": "montgomery",
+      "test_source": "montgomery",
+      "source_val_threshold": 0.431,
+      "target_oracle_threshold": 0.4254,
+      "threshold_delta": -0.0056,
+      "sens_at_source_thr": 0.6666666666666666,
+      "spec_at_source_thr": 0.75,
+      "sens_at_oracle_thr": 0.8888888888888888,
+      "spec_at_oracle_thr": 0.75
+    },
+    {
+      "model": "resnet18",
+      "train_source": "montgomery",
+      "test_source": "shenzhen",
+      "source_val_threshold": 0.431,
+      "target_oracle_threshold": 0.4633,
+      "threshold_delta": 0.0322,
+      "sens_at_source_thr": 0.8627450980392157,
+      "spec_at_source_thr": 0.2653061224489796,
+      "sens_at_oracle_thr": 0.4117647058823529,
+      "spec_at_oracle_thr": 0.8367346938775511
+    },
+    {
+      "model": "resnet18",
+      "train_source": "shenzhen",
+      "test_source": "montgomery",
+      "source_val_threshold": 0.5147,
+      "target_oracle_threshold": 0.7122,
+      "threshold_delta": 0.1974,
+      "sens_at_source_thr": 0.7777777777777778,
+      "spec_at_source_thr": 0.4166666666666667,
+      "sens_at_oracle_thr": 0.6666666666666666,
+      "spec_at_oracle_thr": 0.75
+    },
+    {
+      "model": "resnet18",
+      "train_source": "shenzhen",
+      "test_source": "shenzhen",
+      "source_val_threshold": 0.5147,
+      "target_oracle_threshold": 0.5111,
+      "threshold_delta": -0.0036,
+      "sens_at_source_thr": 0.8235294117647058,
+      "spec_at_source_thr": 0.9591836734693877,
+      "sens_at_oracle_thr": 0.8431372549019608,
+      "spec_at_oracle_thr": 0.9591836734693877
+    }
+  ]
+}
