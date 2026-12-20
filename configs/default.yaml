@@ -1,0 +1,22 @@
+# Default project configuration (Phase 0 baseline; expanded in later phases)
+seed: 42
+image_size: 224
+num_classes: 1
+data:
+  manifest_path: data/manifests/manifest.csv
+  splits_dir: data/manifests/splits
+model:
+  name: resnet50
+  pretrained: true
+train:
+  batch_size: 16
+  epochs: 10
+  lr: 0.0003
+  weight_decay: 0.0001
+  early_stopping_patience: 3
+eval:
+  bootstrap_samples: 1000
+  confidence_level: 0.95
+mlflow:
+  tracking_uri: file:./mlruns
+  experiment_name: tb-xray

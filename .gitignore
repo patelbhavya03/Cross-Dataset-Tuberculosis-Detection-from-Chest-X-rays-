@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+
+# Data and artifacts (never commit datasets, weights or secrets)
+data/raw/
+data/processed/
+data/manifests/
+artifacts/
+mlruns/
+mlartifacts/
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# Secrets / local config
+.env
+.env.*
+*.key
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Playwright
+test-results/
+playwright-report/
