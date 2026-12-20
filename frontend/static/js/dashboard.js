@@ -33,45 +33,14 @@
       document.getElementById("kpi-f1").textContent = fmtPct(h.f1);
     }
 
-    const tbody = document.getElementById("dash-metrics-tbody");
-    if (tbody) {
-      tbody.innerHTML = dm.rows
-        .map((r) => {
-          const badgeCls = r.variant === "mitigated" ? "badge badge-ok" : "badge";
-          return `
-            <tr>
-              <td><span class="${badgeCls}">${r.variant}</span></td>
-              <td>${r.train_source} → ${r.test_source}</td>
-              <td>${r.n_test}</td>
-              <td><strong>${fmtPct(r.accuracy)}</strong></td>
-              <td>${fmtPct(r.precision)}</td>
-              <td>${fmtPct(r.recall)}</td>
-              <td><strong>${fmtPct(r.f1)}</strong></td>
-              <td>${r.auroc !== null ? r.auroc.toFixed(3) : "—"}</td>
-            </tr>`;
-        })
-        .join("");
-    }
-
     if (!window.Chart) return;
     destroyCharts();
 
     const textColor = cssVar("--text") || "#0f172a";
     const mutedColor = cssVar("--muted") || "#64748b";
-    const borderColor = cssVar("--border") || "#e5e7eb";
+    const borderColor = cssVar("--border-outer") || "rgba(15,23,42,0.1)";
     const accent = cssVar("--accent") || "#0d9488";
-    const accent2 = cssVar("--accent-2") || "#0284c7";
     const slate = "#64748b";
-
-    const baseOpts = {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { labels: { color: textColor, boxWidth: 12 } } },
-      scales: {
-        x: { ticks: { color: mutedColor }, grid: { color: borderColor } },
-        y: { ticks: { color: mutedColor }, grid: { color: borderColor }, min: 0, max: 1.05 },
-      },
-    };
 
     const szBase = dm.rows.find((r) => r.variant === "baseline" && r.train_source === "shenzhen" && r.test_source === "shenzhen");
     const szMit = dm.rows.find((r) => r.variant === "mitigated" && r.train_source === "shenzhen" && r.test_source === "shenzhen");
@@ -83,30 +52,19 @@
           data: {
             labels: ["Accuracy", "Precision", "Recall", "F1 Score"],
             datasets: [
-              { label: "Baseline", data: [szBase.accuracy, szBase.precision, szBase.recall, szBase.f1], backgroundColor: slate, borderRadius: 6 },
-              { label: "Mitigated (Active)", data: [szMit.accuracy, szMit.precision, szMit.recall, szMit.f1], backgroundColor: accent, borderRadius: 6 },
+              { label: "Baseline", data: [szBase.accuracy, szBase.precision, szBase.recall, szBase.f1], backgroundColor: slate, borderRadius: 10 },
+              { label: "Mitigated (Active)", data: [szMit.accuracy, szMit.precision, szMit.recall, szMit.f1], backgroundColor: accent, borderRadius: 10 },
             ],
           },
-          options: baseOpts,
-        })
-      );
-    }
-
-    const crossBase = dm.rows.find((r) => r.variant === "baseline" && r.train_source === "shenzhen" && r.test_source === "montgomery");
-    const crossMit = dm.rows.find((r) => r.variant === "mitigated" && r.train_source === "shenzhen" && r.test_source === "montgomery");
-    const c2 = document.getElementById("chart-dash-cross");
-    if (c2 && crossBase && crossMit) {
-      chartInstances.push(
-        new window.Chart(c2, {
-          type: "bar",
-          data: {
-            labels: ["Accuracy", "Precision", "Recall", "F1 Score"],
-            datasets: [
-              { label: "Baseline", data: [crossBase.accuracy, crossBase.precision, crossBase.recall, crossBase.f1], backgroundColor: slate, borderRadius: 6 },
-              { label: "Mitigated", data: [crossMit.accuracy, crossMit.precision, crossMit.recall, crossMit.f1], backgroundColor: accent2, borderRadius: 6 },
-            ],
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: textColor, boxWidth: 12 } } },
+            scales: {
+              x: { ticks: { color: mutedColor }, grid: { color: borderColor } },
+              y: { ticks: { color: mutedColor }, grid: { color: borderColor }, min: 0, max: 1.05 },
+            },
           },
-          options: baseOpts,
         })
       );
     }
@@ -122,7 +80,7 @@
       const payload = await resp.json();
       if (countEl) countEl.textContent = String(payload.total || 0);
       if (!payload.logs || payload.logs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="muted">No scans logged yet. Upload an X-ray on the Screen page to populate live logs.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="muted">No scans logged yet. Upload an X-ray on the Screen page to see live logs here.</td></tr>';
         return;
       }
       tbody.innerHTML = payload.logs

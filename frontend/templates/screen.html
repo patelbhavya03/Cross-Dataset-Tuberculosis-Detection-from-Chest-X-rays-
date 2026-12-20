@@ -2,38 +2,32 @@
 {% block title %}Screen Chest X-ray — TB-Xray{% endblock %}
 
 {% block content %}
-<section class="card hero-glass" aria-label="Introduction">
-  <div>
-    <span class="hero-eyebrow"><i data-lucide="sparkles"></i> Cross-Dataset TB Research Demo</span>
-    <h1 style="font-size:clamp(1.6rem,3.2vw,2.35rem); margin:0 0 0.55rem; line-height:1.15; letter-spacing:-0.025em;">
-      Chest X-ray TB Screening &amp; Explainability
-    </h1>
-    <p class="muted" style="margin:0 0 1rem; max-width:54ch;">
-      Upload a frontal chest X-ray (PNG or JPEG) to inspect the model's TB signal, interactive Grad-CAM attention overlay, and out-of-distribution check. Every scan is logged automatically to the Dashboard.
-    </p>
-    <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
-      <a href="/dashboard" class="btn btn-ghost btn-sm"><i data-lucide="layout-dashboard"></i> View Dashboard &amp; Logs</a>
-      <a href="/results" class="btn btn-ghost btn-sm"><i data-lucide="bar-chart-3"></i> Cross-Dataset Findings</a>
-    </div>
+<header class="page-header">
+  <span class="hero-eyebrow"><i data-lucide="sparkles"></i> AI-Assisted Research Screening</span>
+  <h1>Chest X-ray TB Screening</h1>
+  <p>Upload a frontal chest X-ray (PNG or JPEG) to inspect the TB signal probability, Grad-CAM attention overlay, and out-of-distribution check.</p>
+  <div class="feature-strip">
+    <span class="feature-chip"><i data-lucide="shield-check"></i> Lung-Cropped Model</span>
+    <span class="feature-chip"><i data-lucide="scan-search"></i> Live Grad-CAM Heatmap</span>
+    <span class="feature-chip"><i data-lucide="triangle-alert"></i> OOD Detection</span>
+    <span class="feature-chip"><i data-lucide="clock"></i> Auto-Logged to Dashboard</span>
   </div>
-  <div class="hero-media">
-    <img src="/docs-assets/phase2_batch_grid.png" alt="Sample preprocessed chest X-ray batch grid with CLAHE enhancement">
-  </div>
-</section>
+</header>
 
 <div class="grid-2">
-  <section class="card" aria-labelledby="upload-heading">
+  <section class="card card-glass-featured" aria-labelledby="upload-heading">
     <div class="section-header">
       <h2 id="upload-heading" class="section-title">
-        <i data-lucide="upload"></i> Upload X-ray
+        <span class="icon-tile"><i data-lucide="upload"></i></span>
+        Upload X-ray
       </h2>
       <span class="badge">PNG / JPEG · max 10 MB</span>
     </div>
 
     <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop a chest X-ray image or click to browse">
-      <i data-lucide="upload"></i>
-      <p class="dropzone-title">Drop PNG or JPEG here, or click to browse</p>
-      <p class="dropzone-sub">Frontal PA/AP chest radiographs supported</p>
+      <div class="dropzone-icon"><i data-lucide="upload"></i></div>
+      <p class="dropzone-title">Drop your X-ray here, or click to browse</p>
+      <p class="dropzone-sub">Frontal PA / AP chest radiographs supported</p>
       <input id="file-input" type="file" accept="image/png,image/jpeg" class="sr-only" aria-label="Choose chest X-ray image file">
     </div>
 
@@ -56,16 +50,18 @@
     </div>
   </section>
 
-  <section class="card" aria-labelledby="result-heading" aria-live="polite">
+  <section class="card card-glass-featured" aria-labelledby="result-heading" aria-live="polite">
     <div class="section-header">
       <h2 id="result-heading" class="section-title">
-        <i data-lucide="shield-check"></i> Analysis Result
+        <span class="icon-tile"><i data-lucide="shield-check"></i></span>
+        Analysis Result
       </h2>
-      <a href="/dashboard" class="muted" style="font-size:0.8rem; text-decoration:none;">View logs →</a>
+      <a href="/dashboard" class="badge" style="text-decoration:none;">View logs →</a>
     </div>
 
-    <div id="result-empty" class="muted">
-      <p>No image analyzed yet. Upload a chest X-ray and select <strong>Analyze X-ray</strong> to view the TB signal bar, OOD status, and Grad-CAM heatmap.</p>
+    <div id="result-empty" class="empty-state">
+      <i data-lucide="scan-search"></i>
+      <p style="margin:0;">Upload a chest X-ray and select <strong>Analyze X-ray</strong> to view the TB probability bar, Grad-CAM heatmap, and OOD status.</p>
     </div>
 
     <div id="result-skeleton" class="hidden" aria-label="Analyzing image">
@@ -109,23 +105,6 @@
     </div>
   </section>
 </div>
-
-<section style="margin-top: 1.5rem;">
-  <div class="section-header">
-    <h2 class="section-title"><i data-lucide="layers"></i> Inside the Datasets</h2>
-    <span class="muted" style="font-size:0.84rem;">Montgomery County (USA, n=138) &amp; Shenzhen (China, n=662)</span>
-  </div>
-  <div class="grid-2">
-    <article class="card card-hover">
-      <img src="/docs-assets/eda_sample_grid_montgomery.png" alt="Sample chest X-rays from Montgomery County dataset" class="sample-thumb">
-      <p class="figure-caption"><strong>Montgomery County CXR</strong> — PA scans with manual lung masks, orientation stamps, and variable black bottom borders.</p>
-    </article>
-    <article class="card card-hover">
-      <img src="/docs-assets/eda_sample_grid_shenzhen.png" alt="Sample chest X-rays from Shenzhen Hospital dataset" class="sample-thumb">
-      <p class="figure-caption"><strong>Shenzhen Hospital CXR</strong> — Brighter mean exposure (162 vs. 113) and distinct corner markers compared with Montgomery.</p>
-    </article>
-  </div>
-</section>
 
 <div class="disclaimer-banner" style="margin-top: 1.5rem;">
   <i data-lucide="info"></i>

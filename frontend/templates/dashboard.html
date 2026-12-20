@@ -8,87 +8,77 @@
 {% block content %}
 <div id="dashboard-root" class="stack">
   <header class="page-header">
-    <h1>Model Dashboard &amp; Scan Logs</h1>
-    <p>Held-out evaluation metrics (Accuracy, Precision, Recall, F1 Score) for the active model alongside recent scan activity.</p>
+    <span class="hero-eyebrow"><i data-lucide="layout-dashboard"></i> Live Telemetry &amp; Performance</span>
+    <h1>Dashboard &amp; Scan Logs</h1>
+    <p>Active model classification performance (Accuracy, Precision, Recall, F1 Score) and recent scan activity.</p>
   </header>
 
   <section class="kpi-grid-5" aria-label="Active model classification metrics">
     <div class="kpi">
-      <div class="kpi-label">Accuracy</div>
+      <div class="kpi-top">
+        <span class="kpi-label">Accuracy</span>
+        <i data-lucide="check-circle-2" class="kpi-icon"></i>
+      </div>
       <div id="kpi-acc" class="kpi-value kpi-accent">—</div>
       <div class="kpi-sub">Shenzhen test (n=100)</div>
     </div>
     <div class="kpi">
-      <div class="kpi-label">Precision</div>
+      <div class="kpi-top">
+        <span class="kpi-label">Precision</span>
+        <i data-lucide="target" class="kpi-icon"></i>
+      </div>
       <div id="kpi-prec" class="kpi-value">—</div>
       <div class="kpi-sub">Positive predictive value</div>
     </div>
     <div class="kpi">
-      <div class="kpi-label">Recall (Sensitivity)</div>
+      <div class="kpi-top">
+        <span class="kpi-label">Recall</span>
+        <i data-lucide="activity" class="kpi-icon"></i>
+      </div>
       <div id="kpi-rec" class="kpi-value">—</div>
-      <div class="kpi-sub">True positive rate</div>
+      <div class="kpi-sub">Sensitivity (TPR)</div>
     </div>
     <div class="kpi">
-      <div class="kpi-label">F1 Score</div>
+      <div class="kpi-top">
+        <span class="kpi-label">F1 Score</span>
+        <i data-lucide="gauge" class="kpi-icon"></i>
+      </div>
       <div id="kpi-f1" class="kpi-value kpi-accent">—</div>
       <div class="kpi-sub">Harmonic mean (P &amp; R)</div>
     </div>
     <div class="kpi">
-      <div class="kpi-label">Total Scans Logged</div>
+      <div class="kpi-top">
+        <span class="kpi-label">Scans Logged</span>
+        <i data-lucide="clock" class="kpi-icon"></i>
+      </div>
       <div id="kpi-scans" class="kpi-value">0</div>
-      <div class="kpi-sub">Metadata only (no images)</div>
+      <div class="kpi-sub">Metadata only</div>
     </div>
   </section>
 
-  <div class="grid-2">
-    <section class="card">
-      <div class="section-header">
-        <h2 class="section-title"><i data-lucide="bar-chart-3"></i> Accuracy, Precision &amp; F1 (Baseline vs. Mitigated)</h2>
-      </div>
-      <div class="chart-box"><canvas id="chart-dash-metrics"></canvas></div>
-    </section>
-
-    <section class="card">
-      <div class="section-header">
-        <h2 class="section-title"><i data-lucide="activity"></i> Cross-Hospital Metric Drop (Shenzhen → Montgomery)</h2>
-      </div>
-      <div class="chart-box"><canvas id="chart-dash-cross"></canvas></div>
-    </section>
-  </div>
-
-  <section class="card">
+  <section class="card card-glass-featured">
     <div class="section-header">
-      <h2 class="section-title"><i data-lucide="shield-check"></i> All Evaluation Runs — Classification Metrics</h2>
-      <span class="badge">Validation-chosen threshold only</span>
+      <h2 class="section-title">
+        <span class="icon-tile"><i data-lucide="bar-chart-3"></i></span>
+        Accuracy, Precision, Recall &amp; F1 Score
+      </h2>
+      <span class="badge">Baseline vs. Active Model</span>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Variant</th>
-            <th>Train → Test</th>
-            <th>n</th>
-            <th>Accuracy</th>
-            <th>Precision</th>
-            <th>Recall</th>
-            <th>F1 Score</th>
-            <th>AUROC</th>
-          </tr>
-        </thead>
-        <tbody id="dash-metrics-tbody"></tbody>
-      </table>
-    </div>
+    <div class="chart-box"><canvas id="chart-dash-metrics"></canvas></div>
   </section>
 
-  <section class="card">
+  <section class="card card-glass-featured">
     <div class="section-header">
-      <h2 class="section-title"><i data-lucide="clock"></i> Recent Scan Logs</h2>
+      <h2 class="section-title">
+        <span class="icon-tile"><i data-lucide="clock"></i></span>
+        Recent Scan Logs
+      </h2>
       <div style="display:flex; gap:0.5rem;">
         <button id="refresh-logs-btn" type="button" class="btn btn-ghost btn-sm">
           <i data-lucide="refresh-cw"></i> Refresh
         </button>
         <button id="clear-logs-btn" type="button" class="btn btn-ghost btn-sm">
-          <i data-lucide="trash-2"></i> Clear Logs
+          <i data-lucide="trash-2"></i> Clear
         </button>
       </div>
     </div>
