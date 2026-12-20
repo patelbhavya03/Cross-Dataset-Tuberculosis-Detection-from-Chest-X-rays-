@@ -579,6 +579,145 @@ tbody tr:hover { background-color: var(--surface-subtle); }
 .muted { color: var(--muted); }
 .hidden { display: none !important; }
 
+/* Fluid Hover Effects & Subtle Glass Animations */
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -14px, 0) scale(1.06); }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(420px circle at 20% 25%, var(--orb-1), transparent 65%),
+    radial-gradient(460px circle at 82% 72%, var(--orb-3), transparent 65%);
+  animation: orbFloat 14s ease-in-out infinite;
+}
+
+.page-header {
+  animation: cardEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card, .kpi {
+  overflow: hidden;
+  animation: cardEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kpi:nth-child(2) { animation-delay: 55ms; }
+.kpi:nth-child(3) { animation-delay: 110ms; }
+.kpi:nth-child(4) { animation-delay: 165ms; }
+.kpi:nth-child(5) { animation-delay: 220ms; }
+
+/* Diagonal glass sheen sweep on hover */
+.card::after, .kpi::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover::after, .kpi:hover::after {
+  transform: translateX(120%);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(45, 212, 191, 0.35);
+}
+
+.kpi:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-color: rgba(45, 212, 191, 0.42);
+}
+
+.kpi:hover .kpi-icon {
+  transform: scale(1.18) rotate(-6deg);
+}
+
+.kpi-icon {
+  transition: transform var(--transition);
+}
+
+.icon-tile {
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover .icon-tile {
+  transform: scale(1.08) rotate(-4deg);
+  box-shadow: var(--specular), 0 8px 20px var(--accent-glow);
+}
+
+.feature-chip {
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.feature-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--specular), 0 8px 20px var(--accent-glow);
+}
+
+.badge {
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.badge:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.figure-wide, .figure-card-img {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow var(--transition);
+}
+
+.card:hover .figure-wide, .card:hover .figure-card-img {
+  transform: scale(1.012);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.nav-link {
+  transition: transform var(--transition), background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.nav-link:hover {
+  transform: translateY(-1px);
+}
+
+.brand-mark {
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.brand:hover .brand-mark {
+  transform: scale(1.08) rotate(-6deg);
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 28px var(--accent-glow);
+}
+
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--specular), 0 8px 20px rgba(15, 23, 42, 0.10);
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border-outer);
