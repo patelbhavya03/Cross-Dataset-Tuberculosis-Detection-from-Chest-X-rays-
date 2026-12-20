@@ -1,0 +1,29 @@
+# Tiny CPU smoke-test config (Phase 3 validation gate)
+run_name: resnet18_cpu_smoke
+seed: 42
+image_size: 128
+data:
+  splits_csv: data/manifests/splits/all_splits.csv
+  source: montgomery
+  use_clahe: true
+  strong_aug: false
+model:
+  name: resnet18
+  pretrained: false
+  drop_rate: 0.1
+train:
+  batch_size: 8
+  epochs: 2
+  lr: 0.001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  scheduler: cosine
+  loss: bce
+  early_stopping_patience: 5
+  amp: false
+  device: cpu
+  max_train_samples: 16
+  max_val_samples: 8
+mlflow:
+  tracking_uri: file:./mlruns
+  experiment_name: tb-xray-smoke
