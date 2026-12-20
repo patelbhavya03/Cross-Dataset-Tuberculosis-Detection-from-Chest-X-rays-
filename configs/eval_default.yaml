@@ -1,0 +1,30 @@
+# Cross-dataset evaluation config (Phase 5 baseline on cached 224x224 real images)
+seed: 42
+image_size: 224
+models:
+  - resnet18
+  - densenet121
+data:
+  splits_csv: data/manifests/splits/all_splits_224.csv
+  use_clahe: false
+  strong_aug: false
+model:
+  pretrained: true
+  drop_rate: 0.2
+train:
+  batch_size: 16
+  epochs: 5
+  lr: 0.0003
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  scheduler: cosine
+  loss: bce
+  early_stopping_patience: 3
+  amp: true
+  device: auto
+eval:
+  bootstrap_samples: 500
+mlflow:
+  enabled: false
+  tracking_uri: file:./mlruns
+  experiment_name: tb-xray-cross-dataset
