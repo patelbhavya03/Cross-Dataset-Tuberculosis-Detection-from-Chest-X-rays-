@@ -1,5 +1,5 @@
 {
-  "total_images": 138,
+  "total_images": 800,
   "sources": {
     "montgomery": {
       "count": 138,
@@ -16,6 +16,22 @@
       "intensity_mean": 112.92,
       "intensity_std": 82.7,
       "dark_border_fraction": 0.5604
+    },
+    "shenzhen": {
+      "count": 662,
+      "normal": 326,
+      "tb": 336,
+      "tb_ratio": 0.5076,
+      "unique_patients": 662,
+      "width_min": 1130,
+      "width_median": 2744,
+      "width_max": 3001,
+      "height_min": 948,
+      "height_median": 2937,
+      "height_max": 3001,
+      "intensity_mean": 162.28,
+      "intensity_std": 62.3,
+      "dark_border_fraction": 0.3256
     }
   }
 }

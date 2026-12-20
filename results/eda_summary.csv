@@ -1,2 +1,3 @@
 source,count,normal,tb,tb_ratio,unique_patients,width_min,width_median,width_max,height_min,height_median,height_max,intensity_mean,intensity_std,dark_border_fraction
 montgomery,138,80,58,0.4203,138,4020,4020,4892,4020,4892,4892,112.92,82.7,0.5604
+shenzhen,662,326,336,0.5076,662,1130,2744,3001,948,2937,3001,162.28,62.3,0.3256
