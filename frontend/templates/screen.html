@@ -1,5 +1,101 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><title>TB-Xray Screen</title></head>
-<body><h1>TB-Xray Screen</h1><p>{{ disclaimer }}</p></body>
-</html>
+{% extends "base.html" %}
+{% block title %}Screen Chest X-ray — TB-Xray{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Chest X-ray TB Screening Demo</h1>
+  <p>Upload a frontal chest X-ray (PNG or JPEG) to inspect the model score, Grad-CAM attention overlay, and out-of-distribution check.</p>
+</header>
+
+<div class="grid-2">
+  <section class="card" aria-labelledby="upload-heading">
+    <h2 id="upload-heading" class="section-title">
+      <i data-lucide="upload"></i> Upload X-ray
+    </h2>
+
+    <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop a chest X-ray image or click to browse">
+      <i data-lucide="upload"></i>
+      <p class="dropzone-title">Drop PNG or JPEG here, or click to browse</p>
+      <p class="dropzone-sub">Maximum file size: 10 MB</p>
+      <input id="file-input" type="file" accept="image/png,image/jpeg" class="sr-only" aria-label="Choose chest X-ray image file">
+    </div>
+
+    <div id="preview-wrap" class="preview-box hidden">
+      <img id="preview-img" alt="Preview of uploaded chest X-ray">
+    </div>
+
+    <div class="btn-row">
+      <button id="analyze-btn" type="button" class="btn btn-primary" disabled>
+        <i data-lucide="scan-search"></i> Analyze X-ray
+      </button>
+      <button id="clear-btn" type="button" class="btn btn-ghost hidden">
+        Clear
+      </button>
+    </div>
+
+    <div id="error-box" class="alert alert-danger hidden" role="alert" style="margin-top: 1rem;">
+      <i data-lucide="triangle-alert"></i>
+      <span id="error-text"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="result-heading" aria-live="polite">
+    <h2 id="result-heading" class="section-title">
+      <i data-lucide="shield-check"></i> Analysis Result
+    </h2>
+
+    <div id="result-empty" class="muted">
+      <p>No image analyzed yet. Upload a chest X-ray and select <strong>Analyze X-ray</strong> to view the TB signal bar and Grad-CAM heatmap.</p>
+    </div>
+
+    <div id="result-skeleton" class="hidden" aria-label="Analyzing image">
+      <div class="skeleton skel-line" style="width: 45%;"></div>
+      <div class="skeleton skel-bar"></div>
+      <div class="skeleton skel-box"></div>
+    </div>
+
+    <div id="result-card" class="hidden result-reveal">
+      <div class="prob-header">
+        <strong id="prob-label">Low TB signal</strong>
+        <span id="prob-value" class="prob-value">0.0%</span>
+      </div>
+      <div class="prob-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+        <div id="prob-bar" class="prob-fill" style="width: 0%;"></div>
+      </div>
+
+      <div id="ood-alert" class="alert alert-warn hidden" style="margin-top: 1rem;">
+        <i data-lucide="triangle-alert"></i>
+        <span id="ood-text"></span>
+      </div>
+
+      <div class="cam-stage">
+        <img id="cam-original" alt="Uploaded chest X-ray resized for Grad-CAM">
+        <img id="cam-overlay" alt="Grad-CAM attention heatmap overlay">
+      </div>
+
+      <div class="slider-row">
+        <label for="cam-slider">Heatmap opacity</label>
+        <input id="cam-slider" type="range" min="0" max="100" value="55">
+        <span id="cam-opacity-val">55%</span>
+      </div>
+
+      <p id="confidence-note" class="muted" style="font-size: 0.85rem; margin-top: 0.75rem;"></p>
+
+      <div class="meta-row">
+        <span id="meta-version" class="badge"></span>
+        <span id="meta-latency" class="badge"></span>
+        <span id="meta-ood" class="badge"></span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="disclaimer-banner" style="margin-top: 1.5rem;">
+  <i data-lucide="info"></i>
+  <span><strong>Medical Disclaimer:</strong> {{ disclaimer }}</span>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/app.js" defer></script>
+{% endblock %}

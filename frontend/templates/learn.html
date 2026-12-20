@@ -1,5 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><title>TB-Xray Learn</title></head>
-<body><h1>TB-Xray Learn</h1><p>{{ disclaimer }}</p></body>
-</html>
+{% extends "base.html" %}
+{% block title %}Learn About TB — TB-Xray{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Understanding Tuberculosis (TB)</h1>
+  <p>Key facts about how TB spreads, symptoms to watch for, treatment, and why early screening matters.</p>
+</header>
+
+<div class="grid-2">
+  <section class="card learn-card">
+    <h2><i data-lucide="wind"></i> What is TB?</h2>
+    <p>Tuberculosis is an infectious disease caused by the bacterium <em>Mycobacterium tuberculosis</em>. It spreads through the air when a person with active lung TB coughs, sneezes or speaks.</p>
+  </section>
+
+  <section class="card learn-card">
+    <h2><i data-lucide="stethoscope"></i> How it affects the body</h2>
+    <ul>
+      <li><strong>Lungs (most common):</strong> a cough that lasts weeks, sometimes with blood, chest pain and breathlessness. Untreated, it can damage lung tissue over time.</li>
+      <li><strong>Beyond the lungs:</strong> lymph nodes, lining of the lungs (pleura), bones and spine, kidneys, and membranes around the brain (meningitis).</li>
+      <li><strong>Whole body:</strong> fever, night sweats, weight loss and tiredness.</li>
+    </ul>
+  </section>
+
+  <section class="card learn-card">
+    <h2><i data-lucide="activity"></i> Latent vs. active TB</h2>
+    <p>Many people carry the bacteria without symptoms and cannot spread it (latent TB). It can become active later, especially if the immune system weakens.</p>
+  </section>
+
+  <section class="card learn-card">
+    <h2><i data-lucide="users"></i> Who is at higher risk</h2>
+    <p>People with HIV, diabetes or malnutrition; people who smoke or use alcohol heavily; close contacts of someone with active TB; and people in crowded living conditions.</p>
+  </section>
+
+  <section class="card learn-card">
+    <h2><i data-lucide="droplets"></i> It is treatable</h2>
+    <p>Drug-sensitive TB is curable with a standard course of antibiotics, typically around six months. Drug-resistant TB needs longer, specialised treatment. Stopping medicine early makes resistance more likely.</p>
+  </section>
+
+  <section class="card learn-card">
+    <h2><i data-lucide="thermometer"></i> Why it matters in India</h2>
+    <p>India has one of the highest TB burdens in the world, roughly a quarter of global cases by WHO estimates. Free diagnosis and treatment are available through government programmes, and early screening is key.</p>
+  </section>
+</div>
+
+<section class="card learn-card" style="margin-top: 1.25rem;">
+  <h2><i data-lucide="triangle-alert"></i> When to see a doctor</h2>
+  <p>A cough lasting more than two weeks, coughing up blood, unexplained weight loss, or night sweats.</p>
+</section>
+
+<div class="disclaimer-banner" style="margin-top: 1.25rem;">
+  <i data-lucide="shield-check"></i>
+  <div>
+    <strong>Disclaimer:</strong> {{ disclaimer }}
+    <div style="margin-top: 0.35rem; font-size: 0.8rem;">
+      Sources: WHO Global Tuberculosis Report &amp; India's National TB Elimination Programme (NTEP).
+    </div>
+  </div>
+</div>
+{% endblock %}

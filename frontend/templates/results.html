@@ -1,5 +1,118 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><title>TB-Xray Results</title></head>
-<body><h1>TB-Xray Results</h1><p>{{ disclaimer }}</p></body>
-</html>
+{% extends "base.html" %}
+{% block title %}Cross-Dataset Results — TB-Xray{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+{% endblock %}
+
+{% block content %}
+<div id="results-root" class="stack">
+  <header class="page-header">
+    <h1>Cross-Dataset Generalization Results</h1>
+    <p>Real evaluation of <code>resnet18</code> across Montgomery County (USA, n=138) and Shenzhen (China, n=662) using patient-level stratified splits.</p>
+  </header>
+
+  <div id="results-error" class="alert alert-danger hidden" role="alert"></div>
+
+  <section class="kpi-grid" aria-label="Headline metrics">
+    <div class="kpi">
+      <div class="kpi-label">In-Domain AUROC (Shenzhen)</div>
+      <div class="kpi-value">0.907</div>
+      <div class="kpi-sub">95% CI [0.828, 0.966]</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Cross-Hospital Drop</div>
+      <div class="kpi-value">−0.222</div>
+      <div class="kpi-sub">Shenzhen → Montgomery</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Source Classifier (Border Only)</div>
+      <div class="kpi-value">100%</div>
+      <div class="kpi-sub">Hospital cues in outer 15%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Outside-Lung Grad-CAM</div>
+      <div class="kpi-value">76.5%</div>
+      <div class="kpi-sub">Mean on Montgomery masks</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title"><i data-lucide="activity"></i> Baseline Cross-Dataset Matrix</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Train → Test</th>
+            <th>Type</th>
+            <th>n</th>
+            <th>AUROC</th>
+            <th>95% CI</th>
+            <th>Sensitivity</th>
+            <th>Specificity</th>
+            <th>ECE</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2 class="section-title"><i data-lucide="scan-search"></i> AUROC: Before vs. After Mitigation</h2>
+      <div class="chart-box"><canvas id="chart-auroc"></canvas></div>
+    </section>
+    <section class="card">
+      <h2 class="section-title"><i data-lucide="triangle-alert"></i> Threshold Shift (Val vs. Oracle)</h2>
+      <div class="chart-box"><canvas id="chart-threshold"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2 class="section-title"><i data-lucide="shield-check"></i> Before vs. After Mitigation Table</h2>
+    <p class="muted" style="margin-top:0; font-size:0.88rem;">Mitigations: U-Net lung cropping + CLAHE + strong augmentation (identical splits &amp; seed=42).</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Train → Test</th>
+            <th>AUROC Before</th>
+            <th>AUROC After</th>
+            <th>Δ AUROC</th>
+            <th>Specificity</th>
+            <th>ECE</th>
+          </tr>
+        </thead>
+        <tbody id="ba-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2 class="section-title"><i data-lucide="shield-check"></i> Calibration Error (ECE)</h2>
+      <div class="chart-box"><canvas id="chart-spec"></canvas></div>
+    </section>
+    <section class="card">
+      <h2 class="section-title"><i data-lucide="triangle-alert"></i> Shortcut-Learning Probes</h2>
+      <img src="/docs-assets/phase6_shortcut_probes.png" alt="Bar chart comparing full, border-masked, and border-only AUROC" class="figure-img">
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2 class="section-title"><i data-lucide="scan-search"></i> Grad-CAM on Montgomery</h2>
+      <img src="/docs-assets/phase6_gradcam_montgomery.png" alt="Grad-CAM overlays on Montgomery chest X-rays showing attention outside lungs" class="figure-img">
+    </section>
+    <section class="card">
+      <h2 class="section-title"><i data-lucide="wind"></i> U-Net Lung Cropping</h2>
+      <img src="/docs-assets/phase7_segmentation_overlay.png" alt="U-Net predicted lung masks and cropped X-rays on Montgomery and Shenzhen" class="figure-img">
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/charts.js" defer></script>
+{% endblock %}

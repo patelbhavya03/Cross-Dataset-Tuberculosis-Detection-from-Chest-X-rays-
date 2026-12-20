@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TB-Xray Research Demo{% endblock %}</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("tbxray-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (_e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="/static/js/theme.js" defer></script>
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <header class="top-nav">
+    <nav class="nav-inner" aria-label="Primary">
+      <a href="/" class="brand">
+        <i data-lucide="activity"></i>
+        <span class="brand-text">TB-Xray</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link {% if active_page == 'screen' %}active{% endif %}" aria-label="Screen">
+          <i data-lucide="scan-search"></i>
+          <span class="nav-label">Screen</span>
+        </a>
+        <a href="/results" class="nav-link {% if active_page == 'results' %}active{% endif %}" aria-label="Results">
+          <i data-lucide="activity"></i>
+          <span class="nav-label">Results</span>
+        </a>
+        <a href="/learn" class="nav-link {% if active_page == 'learn' %}active{% endif %}" aria-label="Learn">
+          <i data-lucide="info"></i>
+          <span class="nav-label">Learn</span>
+        </a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+        <i data-lucide="moon"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    {{ disclaimer }}
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.lucide) { window.lucide.createIcons(); }
+    });
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
