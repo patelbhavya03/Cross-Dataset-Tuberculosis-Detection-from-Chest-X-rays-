@@ -23,8 +23,6 @@
     const camOverlay = document.getElementById("cam-overlay");
     const camSlider = document.getElementById("cam-slider");
     const camOpacityVal = document.getElementById("cam-opacity-val");
-    const oodAlert = document.getElementById("ood-alert");
-    const oodText = document.getElementById("ood-text");
     const confNote = document.getElementById("confidence-note");
     const metaVersion = document.getElementById("meta-version");
     const metaLatency = document.getElementById("meta-latency");
@@ -139,16 +137,6 @@
         camOriginal.src = `data:image/png;base64,${data.original_image_base64}`;
         camOverlay.src = `data:image/png;base64,${data.gradcam_overlay_base64}`;
         camOverlay.style.opacity = String(Number(camSlider.value) / 100);
-
-        if (data.is_ood) {
-          oodText.textContent =
-            `This image looks different from the training hospital distribution ` +
-            `(OOD score ${data.ood_score.toFixed(2)} > ${data.ood_threshold.toFixed(2)}). ` +
-            `Interpret the model output with extra caution.`;
-          oodAlert.classList.remove("hidden");
-        } else {
-          oodAlert.classList.add("hidden");
-        }
 
         confNote.textContent = data.confidence_note;
         metaVersion.textContent = `Model: ${data.model_version}`;
